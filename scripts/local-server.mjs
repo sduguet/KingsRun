@@ -20,6 +20,7 @@ for (const name of ['.env.local', '.env']) {
   }
 }
 
+const middleware = await import(pathToFileURL(path.join(ROOT, 'middleware.js')).href);
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
 const types = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -66,8 +67,21 @@ http.createServer(async (req, res) => {
     let pathname = decodeURIComponent(url.pathname);
     for (const r of config.rewrites || []) if (pathname === r.source) pathname = r.destination;
 
-    if (pathname.startsWith('/api/')) await handleApi(pathname.slice(5), url, req, res);
-    else serveStatic(pathname, res);
+    if (pathname.startsWith('/api/')) return await handleApi(pathname.slice(5), url, req, res);
+
+    // Même protection que middleware.js sur Vercel
+    if (middleware.config.matcher.includes(pathname)) {
+      const result = await middleware.default(new Request(`http://localhost:${PORT}${req.url}`, {
+        headers: { cookie: req.headers.cookie || '' },
+      }));
+      if (result) {
+        res.statusCode = result.status;
+        result.headers.forEach((value, key) => res.setHeader(key, value));
+        return res.end();
+      }
+    }
+
+    serveStatic(pathname, res);
   } catch (err) {
     console.error(err);
     if (!res.headersSent) res.statusCode = 500;

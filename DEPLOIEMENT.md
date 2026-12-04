@@ -12,6 +12,7 @@ Le jeu de plateforme d'origine (PHP + MySQL) refait sans PHP :
 |-------------------------------|------------------------------------------------|
 | `db.php`                      | `api/_lib/db.js` + variable `DATABASE_URL`     |
 | `$_SESSION`                   | cookie signé (`api/_lib/session.js`)           |
+| redirection vers `login` si pas connecté | `middleware.js` (côté serveur, avant l'envoi des pages) |
 | `pages/login.php`             | `public/login.html` + `api/login.js`           |
 | `pages/register.php`          | `public/register.html` + `api/register.js`     |
 | `pages/levelSelection.php`    | `public/index.html` + `api/me.js`              |
