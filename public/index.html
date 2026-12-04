@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sélection des niveaux — The King's Run</title>
+  <link rel="shortcut icon" type="image/png" href="./img/icon.png">
+
+  <link href="./css/reset.css" rel="stylesheet">
+  <link href="./css/fonts.css" rel="stylesheet">
+  <link href="./css/header.css" rel="stylesheet">
+  <link href="./css/styles.css" rel="stylesheet">
+  <link href="./css/theme.css" rel="stylesheet">
+  <link href="./css/levelSelection.css" rel="stylesheet">
+  <script src="./js/app/auth.js"></script>
+</head>
+<body oncontextmenu="return false" class="selection theme">
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__left">
+        <a href="/"><img class="header__logo header__logo--title" src="./img/logo-title.png" alt="The King's Run"></a>
+        <img class="header__logo header__logo--min" src="./img/logo.png" alt="">
+
+        <ul class="header-list">
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/">Sélection de niveaux</a>
+          </li>
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/ladder">Classement</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__right">
+        <p class="header__pseudo"></p>
+        <a class="header__logout" href="/logout">Quitter</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="levels">
+    <section class="hero px-box">
+      <span class="sprite sprite--king sprite--x2 hero__king" aria-hidden="true"></span>
+      <div>
+        <h1 class="hero__title">Choisis ton niveau</h1>
+        <p class="hero__subtitle">Ramasse les diamants, esquive les cochons et file jusqu'à la porte.</p>
+      </div>
+      <div class="progress">
+        <span class="progress__label">
+          <span class="sprite sprite--diamond" aria-hidden="true"></span>
+          Progression <strong class="progress__count">0/0</strong>
+        </span>
+        <div class="progress__bar" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <ul class="card-list"></ul>
+
+    <p class="levels__controls-title">Commandes</p>
+    <aside class="controls px-box" aria-label="Commandes du jeu">
+      <span class="controls__item"><img src="./img/keys/q.png" alt="Q"><img src="./img/keys/d.png" alt="D"> Se déplacer</span>
+      <span class="controls__item"><img src="./img/keys/space.png" alt="Espace"> Sauter</span>
+      <span class="controls__item"><img src="./img/keys/leftBtn.png" alt="Clic gauche"> Attaquer</span>
+      <span class="controls__item"><span class="keycap">E</span> Interagir</span>
+      <span class="controls__item"><span class="keycap">X</span> Recommencer</span>
+    </aside>
+  </main>
+
+  <script>
+    // Équivalent de la boucle PHP de levelSelection.php + js/levelSelection.js
+    window.kingsRunMe.then(({ levels, maxLevelCleared }) => {
+      const list = document.querySelector('.card-list');
+      // Le niveau final (8) est un épilogue : il ne compte pas dans la progression
+      const FINAL_LEVEL = 8;
+      const counted = levels.filter((lvl) => lvl !== FINAL_LEVEL);
+
+      levels.forEach((lvl) => {
+        const cleared = maxLevelCleared >= lvl;
+        const locked = !cleared && maxLevelCleared + 1 < lvl;
+        const next = !cleared && !locked;
+
+        const li = document.createElement('li');
+        li.className = 'card px-box';
+        if (cleared) li.classList.add('card--cleared');
+        else if (locked) li.classList.add('card--cant');
+        else li.classList.add('card--next');
+        li.dataset.level = lvl;
+        li.tabIndex = locked ? -1 : 0;
+        li.setAttribute('role', 'button');
+        li.setAttribute('aria-label', `Niveau ${lvl}${locked ? ' (verrouillé)' : ''}`);
+
+        const badge = cleared ? 'Terminé' : locked ? 'Verrouillé' : 'Jouer ▶';
+        li.innerHTML = `
+          <img class="card__crown" src="./img/levelselect-crown.png" alt="">
+          <div class="card__media">
+            ${lvl === FINAL_LEVEL
+              ? '<div class="card__thumb card__thumb--mystery"><span class="card__mystery" aria-hidden="true">?</span></div>'
+              : `<div class="card__thumb" style="background-image: url('./img/thumbs/lvl${lvl}.webp')"></div>
+            <span class="card__lock" aria-hidden="true"></span>`}
+          </div>
+          <div class="card__body">
+            <p class="card__name">
+              <span class="card__kicker">${lvl === FINAL_LEVEL ? 'Niveau final' : 'Niveau'}</span>
+              <span class="card__num">${String(lvl).padStart(2, '0')}</span>
+            </p>
+            <span class="card__badge">${badge}</span>
+          </div>`;
+        list.appendChild(li);
+      });
+
+      // Progression
+      const done = counted.filter((lvl) => maxLevelCleared >= lvl).length;
+      document.querySelector('.progress__count').textContent = `${done}/${counted.length}`;
+      const bar = document.querySelector('.progress__bar');
+      counted.forEach((lvl) => {
+        const seg = document.createElement('span');
+        seg.className = 'progress__seg' + (maxLevelCleared >= lvl ? ' progress__seg--on' : '');
+        bar.appendChild(seg);
+      });
+
+      // Lancement d'un niveau (même comportement qu'avant)
+      document.querySelectorAll('.card:not(.card--cant)').forEach((card) => {
+        const play = () => {
+          sessionStorage.setItem('selectedLevel', card.dataset.level);
+          document.location = '/game';
+        };
+        card.addEventListener('click', play);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

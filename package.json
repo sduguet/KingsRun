@@ -1,0 +1,17 @@
+{
+  "name": "kings-run",
+  "version": "2.0.0",
+  "private": true,
+  "description": "The King's Run - jeu de plateforme (version Vercel + PostgreSQL)",
+  "type": "module",
+  "scripts": {
+    "local": "node scripts/local-server.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "postgres": "^3.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

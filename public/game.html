@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>The King's Run</title>
+
+  <link rel="shortcut icon" type="image/jpg" href="./img/icon.png">
+
+  <link href="./css/reset.css" rel="stylesheet">
+
+  <link href="./css/fonts.css" rel="stylesheet">
+
+  <link href="./css/header.css" rel="stylesheet">
+
+  <link href="./css/styles.css" rel="stylesheet">
+
+  <link href="./css/theme.css" rel="stylesheet">
+
+  <link href="./css/game.css" rel="stylesheet">
+
+  <script src="./js/app/auth.js"></script>
+
+</head>
+
+<body oncontextmenu="return false" class="game theme">
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__left">
+        <a href="/"><img class="header__logo header__logo--title" src="./img/logo-title.png" alt="The King's Run"></a>
+        <img class="header__logo header__logo--min" src="./img/logo.png" alt="">
+
+        <ul class="header-list">
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/">Sélection de niveaux</a>
+          </li>
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/ladder">Classement</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__right">
+        <p class="header__pseudo"></p>
+        <a class="header__logout" href="/logout">Quitter</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <div id="healthBar" onmousedown="return false" onselectstart="return false">
+
+      <img class="healthBar__heart" src="./img/Heart.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <img class="healthBar__heart" src="./img/Heart.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <img class="healthBar__heart" src="./img/Heart.png" alt="" onmousedown="return false" onselectstart="return false">
+
+    </div>
+
+    <div class="score" onmousedown="return false" onselectstart="return false">
+
+      <img class="unselectable" src="./img/score/score.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <div class="score__numbers unselectable" onmousedown="return false" onselectstart="return false">
+
+        <img class="score__hundred unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+        <img class="score__dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+        <img class="score__unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      </div>
+
+    </div>
+
+    <div class="keys hide unselectable" onmousedown="return false" onselectstart="return false">
+
+      <img class="unselectable" src="./img/chest/score.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <div>
+
+        <img class="keys__number unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      </div>
+
+    </div>
+
+    <p class="chrono unselectable">
+
+      <img class="chrono__min-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <img class="chrono__min-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <span class="unselectable">:</span>
+
+      <img class="chrono__sec-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <img class="chrono__sec-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <span class="unselectable">:</span>
+
+      <img class="chrono__ms-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+      <img class="chrono__ms-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+    </p>
+
+    <canvas id="canvas"></canvas>
+
+  </main>
+
+  <aside class="popup hide">
+
+    <section class="info">
+
+      <p class="info__title unselectable">Level <span class="info__level unselectable"></span> fini</p>
+
+      <div class="info__content">
+
+        <div class="info__score unselectable" onmousedown="return false" onselectstart="return false">
+
+          <img class="unselectable" src="./img/score/score.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          <div class="score__numbers score__numbers--level" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__hundred unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </div>
+
+        </div>
+
+        <p class="info__hit" onmousedown="return false" onselectstart="return false">
+
+          <span class="unselectable">Nombre de hits :</span>
+
+          <span class="hits--level">
+
+            <img class="hits__hundred hide unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="hits__dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="hits__unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </span>
+
+        </p>
+
+        <div class="info__chrono">
+
+          <span class="crono__title unselectable" onmousedown="return false" onselectstart="return false">Temps : </span>
+
+          <div class="temps unselectable">
+
+            <img class="min-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="min-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <span class="unselectable">:</span>
+
+            <img class="sec-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="sec-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <span class="unselectable">:</span>
+
+            <img class="ms-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="ms-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </div>
+
+        </div>
+
+        <p class="info__total">Total :</p>
+
+        <div class="info__score unselectable" onmousedown="return false" onselectstart="return false">
+
+          <img class="unselectable" src="./img/score/score.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          <div class="score__numbers score__numbers--total" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__hundred unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="score__unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </div>
+
+        </div>
+
+        <p class="info__hit" onmousedown="return false" onselectstart="return false">
+
+          <span class="unselectable">Nombre de hits :</span>
+
+          <span class="hits--total">
+
+            <img class="hits__hundred hide unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="hits__dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="hits__unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </span>
+
+        </p>
+
+        <div class="info__cumule">
+
+          <span class="cumule__title unselectable" onmousedown="return false" onselectstart="return false">Temps cumulé: </span>
+
+          <div class="cumule">
+
+            <img class="min-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="min-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <span class="unselectable">:</span>
+
+            <img class="sec-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="sec-unit" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <span class="unselectable">:</span>
+
+            <img class="ms-dozen unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+            <img class="ms-unit unselectable" src="./img/score/numbers/0.png" alt="" onmousedown="return false" onselectstart="return false">
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <p class="info__next">
+
+        <img class="unselectable" src="./img/btn-suivant.png" alt="">
+
+      </p>
+
+    </section>
+
+  </aside>
+
+  <aside class="popup-levelSelection">
+
+    <section class="levelSelection">
+
+    </section>
+
+  </aside>
+
+  <aside class="popup-digicode hide">
+    <section class="digicode">
+      <img class="digicode__title" src="./img/digicode/title.png" alt="">
+      <img class="digicode__led" src="./img/digicode/led.png" alt="">
+
+      <ul class="digicode-list">
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+        <li class="digicode-list__ele">
+          <img class="digicode-list__arrowUp" src="./img/digicode/arrowUp.png" alt="">
+          <div class="digicode-list__case">
+            <img class="digicode-list__number" data-value="0" src="./img/score/numbers/0.png" alt="">
+          </div>
+          <img class="digicode-list__arrowDown" src="./img/digicode/arrowDown.png" alt="">
+        </li>
+      </ul>
+
+      <img class="digicode__btn" src="./img/digicode/valider.png" alt="">
+    </section>
+  </aside>
+
+  <aside class="popup-message hide">
+    <section class="message">
+    </section>
+  </aside>
+
+  <script>
+    // Mêmes variables globales que dans game.php (maxLevelCleared venait de PHP, il vient maintenant de /api/me)
+    let maxLevelCleared = 0;
+    let level = 1;
+
+    const gameScripts = [
+      './js/cloudflare.js',
+      './js/utils.js',
+      './js/controlsListeners.js',
+      './js/classes/CollisionBlock.js',
+      './js/classes/Sprite.js',
+      './js/classes/Player.js',
+      './js/classes/Particules.js',
+      './js/classes/Item.js',
+      './js/classes/Enemy.js',
+      './js/data/level1.js',
+      './js/data/level2.js',
+      './js/data/level3.js',
+      './js/data/level4.js',
+      './js/data/level5.js',
+      './js/data/level6.js',
+      './js/data/level7.js',
+      './js/data/level8.js',
+      './js/data/player.js',
+      './js/script.js',
+    ];
+
+    window.kingsRunMe.then((me) => {
+      maxLevelCleared = me.maxLevelCleared;
+
+      // Logique identique à game.php
+      const selectedLevel = sessionStorage.getItem('selectedLevel');
+      if (
+        selectedLevel &&
+        selectedLevel <= maxLevelCleared + 1
+      ) {
+        level = parseInt(selectedLevel);
+        sessionStorage.removeItem('selectedLevel');
+      }
+
+      // Chargement des scripts du jeu (inchangés), dans le même ordre que l'original
+      gameScripts.forEach((src) => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = false;
+        document.body.appendChild(s);
+      });
+    });
+  </script>
+</body>
+
+</html>

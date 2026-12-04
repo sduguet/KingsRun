@@ -1,0 +1,172 @@
+/* Pages connexion / inscription — s'appuie sur theme.css */
+
+.auth {
+	position: relative;
+	z-index: 1;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 36px;
+	padding: 40px 16px 32px;
+}
+
+.auth__logo img {
+	width: 342px;
+	height: auto;
+	display: block;
+	filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35));
+	animation: float 2.4s steps(4) infinite;
+}
+@keyframes float { 50% { transform: translateY(-6px); } }
+
+/* --- Carte ---------------------------------------------------------------- */
+.section {
+	width: 100%;
+	max-width: 420px;
+	margin-top: 120px;
+	padding: 0 28px 28px;
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+/* Le roi et le cochon posés sur le haut de la carte */
+.section__king,
+.section__pig {
+	position: absolute;
+	pointer-events: none;
+}
+/* pieds posés sur la bordure haute de la carte */
+.section__king { left: -40px; top: -180px; }
+.section__pig { right: 0; top: -116px; }
+
+/* Onglets Connexion / Inscription */
+.tabs {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	margin: 0 -28px;
+}
+.tabs__tab {
+	padding: 16px 0 12px;
+	text-align: center;
+	font-family: "Upheavtt", monospace;
+	font-size: 20px;
+	text-transform: uppercase;
+	color: var(--muted);
+	text-decoration: none;
+	background: var(--panel-dk);
+	box-shadow: inset 0 calc(var(--px) * -1) 0 0 var(--ink);
+}
+.tabs__tab:hover { color: var(--text); }
+.tabs__tab--active {
+	color: var(--gold);
+	background: transparent;
+	box-shadow: none;
+}
+.tabs__tab--active::before { content: "▸ "; }
+
+.section__title {
+	margin: 4px 0 0;
+	font-family: "Upheavtt", monospace;
+	font-size: 30px;
+	color: var(--text);
+	text-shadow: 0 var(--px) 0 var(--ink);
+}
+.section__subtitle {
+	margin-top: -10px;
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+/* Message d'erreur */
+.section__error {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 14px;
+	background: var(--red-dk);
+	color: var(--text);
+	font-size: 16px;
+	box-shadow:
+		0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+		inset 4px 0 0 0 var(--red);
+	animation: shake .3s steps(3) 1;
+}
+.section__error::before {
+	content: "!";
+	flex: none;
+	width: 24px;
+	height: 24px;
+	display: grid;
+	place-items: center;
+	background: var(--red);
+	color: var(--ink);
+	font-family: "Upheavtt", monospace;
+	font-size: 18px;
+}
+.section__error[hidden] { display: none; }
+@keyframes shake { 33% { transform: translateX(-4px); } 66% { transform: translateX(4px); } }
+
+/* --- Formulaire ----------------------------------------------------------- */
+.form {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.field__label {
+	font-family: "Upheavtt", monospace;
+	font-size: 15px;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.form__input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 0;
+	outline: 0;
+	background: var(--field);
+	color: var(--text);
+	font-family: "Pixellari", monospace;
+	font-size: 18px;
+	caret-color: var(--gold);
+	box-shadow:
+		0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+		inset 0 var(--px) 0 0 rgba(0, 0, 0, .35);
+}
+.form__input::placeholder { color: #6f6789; }
+.form__input:focus {
+	box-shadow:
+		0 -2px 0 0 var(--gold), 0 2px 0 0 var(--gold), -2px 0 0 0 var(--gold), 2px 0 0 0 var(--gold),
+		inset 0 var(--px) 0 0 rgba(0, 0, 0, .35);
+}
+.form__btn {
+	margin-top: 10px;
+	width: 100%;
+}
+
+.section__switch {
+	text-align: center;
+	color: var(--muted);
+	font-size: 16px;
+}
+.section__link {
+	color: var(--gold);
+	text-decoration: none;
+	box-shadow: 0 2px 0 0 var(--gold-dk);
+}
+.section__link:hover { color: var(--gold-hl); }
+
+.auth .controls { max-width: 640px; }
+
+@media (max-width: 480px) {
+	.auth__logo img { width: 256px; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion — The King's Run</title>
+    <link rel="shortcut icon" type="image/png" href="./img/icon.png">
+
+    <link href="./css/reset.css" rel="stylesheet">
+    <link href="./css/fonts.css" rel="stylesheet">
+    <link href="./css/theme.css" rel="stylesheet">
+    <link href="./css/form.css" rel="stylesheet">
+</head>
+<body class="theme">
+    <div class="stars" aria-hidden="true"></div>
+
+    <main class="auth">
+        <a class="auth__logo" href="/" aria-label="The King's Run">
+            <img src="./img/logo-title.png" alt="The King's Run">
+        </a>
+
+        <section class="section px-box">
+            <span class="sprite sprite--king sprite--x2 section__king" aria-hidden="true"></span>
+            <span class="sprite sprite--pig sprite--x2 section__pig" aria-hidden="true"></span>
+
+            <nav class="tabs">
+                <a class="tabs__tab tabs__tab--active" href="/login">Connexion</a>
+                <a class="tabs__tab" href="/register">Inscription</a>
+            </nav>
+
+                <h1 class="section__title">Bon retour !</h1>
+            <p class="section__subtitle">Connecte-toi pour reprendre ta run là où tu l’as laissée.</p>
+
+            <span class="section__error" role="alert" hidden></span>
+
+            <form class="form" action="/api/login" method="post">
+                <label class="field">
+                    <span class="field__label">Pseudo</span>
+                    <input class="form__input" type="text" name="loginUsername" placeholder="Ton pseudo" autocomplete="username" maxlength="30" required autofocus>
+                </label>
+                <label class="field">
+                    <span class="field__label">Mot de passe</span>
+                    <input class="form__input" type="password" name="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+                </label>
+
+                <button class="form__btn btn" type="submit" name="btn">
+                    <span>Se connecter</span><span class="btn__arrow" aria-hidden="true">▶</span>
+                </button>
+            </form>
+
+            <p class="section__switch">Pas encore de compte ? <a class="section__link" href="/register">Inscription</a></p>
+        </section>
+
+        <aside class="controls px-box" aria-label="Commandes du jeu">
+            <span class="controls__item"><img src="./img/keys/q.png" alt="Q"><img src="./img/keys/d.png" alt="D"> Se déplacer</span>
+            <span class="controls__item"><img src="./img/keys/space.png" alt="Espace"> Sauter</span>
+            <span class="controls__item"><img src="./img/keys/leftBtn.png" alt="Clic gauche"> Attaquer</span>
+            <span class="controls__item"><span class="keycap">E</span> Interagir</span>
+        </aside>
+    </main>
+
+    <script>
+        // Affiche l'erreur renvoyée par le serveur (équivalent de $error en PHP)
+        const error = new URLSearchParams(location.search).get('error');
+        if (error) {
+            const span = document.querySelector('.section__error');
+            span.textContent = error;
+            span.hidden = false;
+        }
+    </script>
+</body>
+</html>

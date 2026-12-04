@@ -1,0 +1,251 @@
+body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.main {
+	margin-top: 75px;
+	position: relative;
+}
+
+#canvas {
+	border: 10px solid #ffffff20;
+	border-radius: 5px;
+	box-shadow:
+		0px 0px 2.2px rgba(0, 0, 0, 0.028),
+		0px 0px 5.3px rgba(0, 0, 0, 0.04),
+		0px 0px 10px rgba(0, 0, 0, 0.05),
+		0px 0px 17.9px rgba(0, 0, 0, 0.06),
+		0px 0px 33.4px rgba(0, 0, 0, 0.072),
+		0px 0px 80px rgba(0, 0, 0, 0.1);
+}
+
+#healthBar {
+	width: 154px;
+	height: 62px;
+	padding-top: 22px;
+	padding-left: 40px;
+	background-image: url('../img/HealthBar.png');
+	position: absolute;
+	top: 20px;
+	left: 20px;
+}
+.healthBar--2 .healthBar__heart:nth-child(3),
+.healthBar--1 .healthBar__heart:nth-child(3),
+.healthBar--0 .healthBar__heart:nth-child(3){
+	display: none;
+}
+.healthBar--1 .healthBar__heart:nth-child(2),
+.healthBar--0 .healthBar__heart:nth-child(2){
+	display: none;
+}
+.healthBar--0 .healthBar__heart:nth-child(1){
+	display: none;
+}
+
+.score {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	position: absolute;
+	top: 70px;
+	left: 20px;
+}
+
+.keys {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	position: absolute;
+	top: 96px;
+	left: 20px;
+}
+
+.chrono {
+	display: flex;
+	align-items: center;
+	color: white;
+	background-color: #3f3851AA;
+	border-radius: 4px;
+	padding: 6px 8px;
+	position: absolute;
+	top: 20px;
+	right: 20px;
+}
+
+.popup {
+	width: 100vw;
+	height: 100vh;
+	background-color: #00000090;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.info {
+	width: 408px;
+	height: 398px;
+	background-image: url('../img/hud2.png');
+	padding: 44px 44px 50px;
+	color: rgb(235, 235, 235);
+	font-size: 20px;
+	position: relative;
+}
+
+.info__content {
+	margin-top: 16px;
+}
+
+.info__title {
+	font-size: 40px;
+	font-weight: bold;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.info__score {
+	padding-left: 16px;
+	display: flex;
+	align-items: center;
+	gap: 3px;
+}
+
+.info__hit {
+	padding-left: 16px;
+	color: white;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.info__hit span {
+	display: flex;
+}
+
+.info__chrono,
+.info__cumule {
+	margin-top: 6px;
+	padding-left: 16px;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+.crono__title,
+.cumule__title {
+	color: white;
+}
+.temps,
+.cumule { 
+	height: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.info__total {
+	margin-top: 24px;
+	text-align: center;
+	font-size: 30px;
+}
+
+.info__next {
+	align-self: center;
+	text-align: center;
+	color: #daab76;
+	font-size: 24px;
+	cursor: pointer;
+	transition: all .2s ease;
+	position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.info__next:hover {
+	transform: translateX(-50%) rotate(-2deg);
+}
+
+.popup-digicode {
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.4);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.digicode {
+	width: 512px;
+	height: 256px;
+	background-image: url('../img/digicode/bg2.png');
+	background-size: cover;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.digicode__title {
+	position: absolute;
+	top: 0;
+}
+.digicode__led {
+	position: absolute;
+	top: 58px;
+    right: 54px;
+}
+.digicode-list {
+	display: flex;
+	gap: 20px;
+}
+.digicode-list__ele {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.digicode-list__case {
+	width: 28px;
+	height: 28px;
+	background-image: url('../img/digicode/case.png');
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding-bottom: 4px;
+}
+.digicode-list__arrowUp {
+	margin-bottom: -6px;
+	cursor: pointer;
+}
+.digicode-list__arrowDown {
+	margin-top: -6px;
+	cursor: pointer;
+}
+.digicode__btn {
+	position: absolute;
+	bottom: 32px;
+	cursor: pointer;
+	transition: all .2s ease;
+}
+.digicode__btn:hover {
+	transform: rotate(-2deg);
+}
+
+.popup-message {
+	width: 100vw;
+	height: 100vh;
+	background-color: rgba(0, 0, 0, 0.4);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+.message {
+	width: 440px;
+	height: 264px;
+	background-size: cover;
+}

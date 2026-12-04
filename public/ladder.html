@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The King's Run</title>
+  <link rel="shortcut icon" type="image/jpg" href="./img/icon.png">
+
+  <link href="./css/reset.css" rel="stylesheet">
+  <link href="./css/fonts.css" rel="stylesheet">
+  <link href="./css/header.css" rel="stylesheet">
+  <link href="./css/styles.css" rel="stylesheet">
+  <link href="./css/theme.css" rel="stylesheet">
+  <link href="./css/ladder.css" rel="stylesheet">
+  <script src="./js/app/auth.js"></script>
+</head>
+<body oncontextmenu="return false" class="ladder theme">
+  <div class="stars" aria-hidden="true"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__left">
+        <a href="/"><img class="header__logo header__logo--title" src="./img/logo-title.png" alt="The King's Run"></a>
+        <img class="header__logo header__logo--min" src="./img/logo.png" alt="">
+
+        <ul class="header-list">
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/">Sélection de niveaux</a>
+          </li>
+          <li class="header-list__ele">
+            <a class="header-list__link" href="/ladder">Classement</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="header__right">
+        <p class="header__pseudo"></p>
+        <a class="header__logout" href="/logout">Quitter</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main container">
+    <form class="filtres" action="/ladder" method="GET">
+      <div class="select">
+        <p class="select__head" onmousedown="return false" onselectstart="return false">
+          <span class="select__result" onmousedown="return false" onselectstart="return false">Level 1</span>
+          <span class="select__arrow" aria-hidden="true"></span>
+        </p>
+
+        <ul class="select-list" onmousedown="return false" onselectstart="return false">
+          <li class="select-list__ele">
+            <input class="select-list__input" id="run" name="level" type="radio" value="run" hidden>
+            <label class="select-list__label" for="run" onmousedown="return false" onselectstart="return false">Run complète</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level1" name="level" type="radio" value="1" hidden>
+            <label class="select-list__label" for="level1" onmousedown="return false" onselectstart="return false">Level 1</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level2" name="level" type="radio" value="2" hidden>
+            <label class="select-list__label" for="level2" onmousedown="return false" onselectstart="return false">Level 2</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level3" name="level" type="radio" value="3" hidden>
+            <label class="select-list__label" for="level3" onmousedown="return false" onselectstart="return false">Level 3</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level4" name="level" type="radio" value="4" hidden>
+            <label class="select-list__label" for="level4" onmousedown="return false" onselectstart="return false">Level 4</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level5" name="level" type="radio" value="5" hidden>
+            <label class="select-list__label" for="level5" onmousedown="return false" onselectstart="return false">Level 5</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level6" name="level" type="radio" value="6" hidden>
+            <label class="select-list__label" for="level6" onmousedown="return false" onselectstart="return false">Level 6</label>
+          </li>
+          <li class="select-list__ele">
+            <input class="select-list__input" id="level7" name="level" type="radio" value="7" hidden>
+            <label class="select-list__label" for="level7" onmousedown="return false" onselectstart="return false">Level 7</label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="switch">
+        <input id="toggle" class="toggle" type="checkbox" role="switch" name="toggle" value="on">
+        <label for="toggle" class="slot">
+          <span class="slot__label" onmousedown="return false" onselectstart="return false">ANY%</span>
+          <span class="slot__label" onmousedown="return false" onselectstart="return false">100%</span>
+        </label>
+      </div>
+
+      <input class="pxcheck__input" type="checkbox" name="nohit" id="nohit" value="on">
+      <label class="pxcheck nohit" for="nohit" onmousedown="return false" onselectstart="return false">No Hit</label>
+
+      <input class="pxcheck__input" type="checkbox" name="nodeath" id="nodeath" value="on">
+      <label class="pxcheck nodeath" for="nodeath" onmousedown="return false" onselectstart="return false">No Death</label>
+
+      <input id="sumbit" type="submit" hidden>
+    </form>
+
+    <ul class="ladder-list">
+      <li class="ladder-list__ele">
+        <div class="row row--title">
+          <p class="row__place">#</p>
+          <p class="row__username">pseudo</p>
+          <p class="row__time">temps</p>
+          <p class="row__hits">hits</p>
+          <p class="row__deaths">morts</p>
+          <p class="row__diamonds">diamants</p>
+          <p class="row__date">date</p>
+        </div>
+        <img class="row__crown" src="./img/levelselect-crown-litle.png" alt="">
+      </li>
+    </ul>
+  </main>
+
+  <script src="./js/selectInput.js"></script>
+  <script src="./js/app/ladder.js"></script>
+</body>
+</html>

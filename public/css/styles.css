@@ -1,0 +1,120 @@
+body {
+	background-color: #3f3851;
+}
+
+.container {
+	max-width: 1300px;
+	width: 100%;
+	margin: 0 auto;
+}
+
+.hide {
+	display: none !important;
+}
+
+.unselectable {
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+}
+
+#version {
+	color: lightgray;
+	font-size: 16px;
+	font-style: italic;
+	position: fixed;
+	right: 30px;
+	bottom: 20px;
+	cursor: pointer;
+}
+
+.select {
+	min-width: 150px;
+	border-radius: 4px;
+	background-color: #575167;
+	display: flex;
+	flex-direction: column;
+	position: relative;
+	font-family: "Upheavtt";
+	color: white;
+}
+
+.select--active .select__head {
+	z-index: 2;
+}
+.select--active .select__arrow {
+	transform: rotate(-90deg);
+}
+.select--active .select-list {
+	display: flex;
+}
+
+.select__head {
+	height: 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+	gap: 20px;
+    padding: 0 16px;
+    border-radius: 4px;
+    background-color: #575167;
+	font-size: 18px;
+	line-height: 1px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+}
+
+.select__arrow {
+	transform: rotate(90deg);
+	transition: all .2s ease;
+	font-family: "Upheavtt";
+}
+
+.select-list {
+	width: 100%;
+	max-height: 300px;
+    padding: 20px 16px 16px;
+    display: none;
+    flex-direction: column;
+	gap: 4px;
+    border-radius: 0 0 4px 4px;
+    background-color: #575167;
+    position: absolute;
+    top: 20px;
+	box-shadow:
+		0px 0.8px 2.2px rgba(0, 0, 0, 0.028),
+		0px 2px 5.3px rgba(0, 0, 0, 0.04),
+		0px 3.8px 10px rgba(0, 0, 0, 0.05),
+		0px 6.7px 17.9px rgba(0, 0, 0, 0.06),
+		0px 12.5px 33.4px rgba(0, 0, 0, 0.072),
+		0px 30px 80px rgba(0, 0, 0, 0.1);
+/*
+    box-shadow: 0.8px 2.8px 2.2px transparent, 6.7px 6.7px 5.3px rgba(0, 0, 0, 0.02), 12.5px 12.5px 10px rgba(0, 0, 0, 0.03), 22.3px 22.3px 17.9px transparent, 41.8px 41.8px 33.4px transparent, 100px 100px 80px transparent;
+*/
+}
+
+.select-list__ele {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	border-radius: 10px;
+	background-attachment: fixed;
+	transition: all .2s ease;
+	cursor: pointer;
+}
+
+.select-list__label {
+	width: 100%;
+	padding: 5px 8px;
+	border-radius: 2px;
+	cursor: pointer;
+	transition: all .2s ease;
+}
+
+.select-list__label:hover {
+	background-color: #3f3851;
+}

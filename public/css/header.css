@@ -1,0 +1,124 @@
+.header {
+	width: 100%;
+	display: flex;
+	padding: 5px 0;
+	align-items: center;
+	font-family: "Pixellari";
+	font-size: 18px;
+	background-color: #575167;
+	box-shadow: 0px 4px 10px 0px rgba(0, 0, 0, 0.10);
+	margin-bottom: 32px;
+	/* transition: all .2s ease-in-out; */
+	z-index: 10;
+}
+.header .header__logo--min{
+	display: none;
+}
+
+.game .header {
+	height: 43px;
+	padding: 0;
+	position: fixed;
+	top: 0;
+	left: 0;
+}
+.game .header__left {
+	gap: 228px;
+}
+.game .header .header__logo--title {
+	/* transition: all .2s ease; */
+	height: 43px;
+	position: absolute;
+	opacity: 0;
+}
+.game .header .header__logo--min {
+	/* transition: all .2s ease; */
+	display: block;
+}
+.game .header .header-list__link{
+	/* transition: all .2s ease; */
+	font-size: 12px;
+}
+.game .header .header__pseudo{
+	font-size: 16px;
+}
+.game .header:hover {
+	padding: 5px 0;
+	height: 80px;
+}
+.game .header:hover .header__left {
+	gap: 100px;
+}
+.game .header:hover .header__logo--title {
+	display: block;
+	height: 70px;
+	position: static;
+	opacity: 1;
+}
+.game .header:hover .header__logo--min {
+	height: 0;
+	position: absolute;
+	opacity: 0;
+}
+.game .header:hover .header-list__link{
+	font-size: 18px;
+}
+.game .header:hover .header__pseudo{
+	font-size: 20px;
+}
+
+.header .container {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.header__left {
+	display: flex;
+	align-items: center;
+	gap: 100px;
+}
+
+.header-list {
+	display: flex;
+	gap: 40px;
+}
+
+.selection .header-list__ele:first-child .header-list__link::after {
+	width: 100%;
+}
+.ladder .header-list__ele:nth-child(2) .header-list__link::after {
+	width: 100%;
+}
+
+.header-list__link {
+	color: white;
+	transition: all .1s ease;
+}
+.header-list__link::after {
+	content: '';
+	display: block;
+	width: 0;
+	height: 0;
+	height: 2px;
+	background-color: white;
+	transition: all .2s ease;
+}
+.header-list__link--active::after,
+.header-list__link:hover::after {
+	width: 100%;
+}
+.header-list__link:visited {
+	color: white;
+}
+
+.header__pseudo {
+	font-size: 20px;
+	color: white;
+	cursor: grab;
+}
+
+.header__logo--min,
+.header__logo--title {
+	padding-top: 5px;
+}

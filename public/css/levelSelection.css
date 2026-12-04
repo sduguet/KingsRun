@@ -1,0 +1,256 @@
+/* Page de sélection des niveaux — s'appuie sur theme.css */
+
+.levels {
+	position: relative;
+	z-index: 1;
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 48px 24px 64px;
+	display: flex;
+	flex-direction: column;
+	gap: 40px;
+}
+
+/* --- Bandeau du haut ------------------------------------------------------ */
+.hero {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 8px 28px;
+	padding: 20px 32px 20px 12px;
+}
+.hero__king { margin: -64px -100px -56px -64px; }
+.hero__title {
+	font-family: "Upheavtt", monospace;
+	font-size: 40px;
+	line-height: 1;
+	color: var(--text);
+	text-shadow: 0 var(--px) 0 var(--ink);
+}
+.hero__subtitle {
+	margin-top: 10px;
+	color: var(--muted);
+	font-size: 17px;
+	line-height: 1.4;
+}
+
+/* Barre de progression en segments */
+.progress {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 10px;
+}
+.progress__label {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-family: "Upheavtt", monospace;
+	font-size: 18px;
+	color: var(--muted);
+}
+.progress__label strong { color: var(--gold); font-size: 24px; }
+.progress__bar {
+	display: flex;
+	gap: 4px;
+	padding: 4px;
+	background: var(--ink);
+}
+.progress__seg {
+	width: 22px;
+	height: 16px;
+	background: var(--panel-dk);
+}
+.progress__seg--on {
+	background: var(--gold);
+	box-shadow: inset 0 -4px 0 0 var(--gold-dk), inset 0 4px 0 0 var(--gold-hl);
+}
+
+/* --- Grille de niveaux ---------------------------------------------------- */
+.card-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 36px 32px;
+}
+
+.card {
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	transition: transform .15s steps(2);
+	outline: none;
+}
+.card:hover,
+.card:focus-visible { transform: translateY(-6px); }
+.card:active { transform: translateY(0); }
+
+/* Vignette = image du niveau */
+.card__media {
+	position: relative;
+	margin: 12px 12px 0;
+}
+.card__thumb {
+	aspect-ratio: 16 / 10;
+	background-color: var(--field);
+	background-position: center;
+	background-size: contain;
+	background-repeat: no-repeat;
+	box-shadow:
+		0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+		inset 0 0 0 4px rgba(0, 0, 0, .25);
+	overflow: hidden;
+}
+
+.card__body {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px 16px;
+}
+.card__name {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+.card__kicker {
+	white-space: nowrap;
+	font-family: "Upheavtt", monospace;
+	font-size: 14px;
+	letter-spacing: 1px;
+	color: var(--muted);
+}
+.card__num {
+	font-family: "Upheavtt", monospace;
+	font-size: 34px;
+	line-height: 1;
+	color: var(--text);
+	text-shadow: 0 3px 0 var(--ink);
+}
+
+/* Étiquette d'état */
+.card__badge {
+	padding: 8px 10px 6px;
+	font-family: "Upheavtt", monospace;
+	font-size: 15px;
+	text-transform: uppercase;
+	white-space: nowrap;
+	background: var(--panel-dk);
+	color: var(--muted);
+	box-shadow: 0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink);
+}
+
+/* Couronne (niveau terminé) */
+.card__crown {
+	display: none;
+	position: absolute;
+	top: -22px;
+	left: 18px;
+	width: 62px;
+	filter: drop-shadow(0 3px 0 rgba(0, 0, 0, .4));
+	z-index: 2;
+}
+
+/* --- États --------------------------------------------------------------- */
+.card--cleared .card__crown { display: block; }
+.card--cleared .card__badge {
+	background: var(--gold);
+	color: var(--ink);
+	box-shadow:
+		0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+		inset 0 -3px 0 0 var(--gold-dk);
+}
+
+/* Prochain niveau à jouer : cadre doré qui clignote */
+.card--next {
+	box-shadow:
+		0 -4px 0 0 var(--gold), 0 4px 0 0 var(--gold), -4px 0 0 0 var(--gold), 4px 0 0 0 var(--gold),
+		inset 0 4px 0 0 var(--panel-hl), inset 0 -4px 0 0 var(--panel-dk),
+		4px 12px 0 0 rgba(0, 0, 0, .35);
+	animation: blink-frame 1s steps(2) infinite;
+}
+.card--next .card__badge {
+	background: var(--red);
+	color: var(--text);
+	box-shadow:
+		0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink),
+		inset 0 -3px 0 0 var(--red-dk);
+}
+@keyframes blink-frame {
+	50% {
+		box-shadow:
+			0 -4px 0 0 var(--gold-dk), 0 4px 0 0 var(--gold-dk), -4px 0 0 0 var(--gold-dk), 4px 0 0 0 var(--gold-dk),
+			inset 0 4px 0 0 var(--panel-hl), inset 0 -4px 0 0 var(--panel-dk),
+			4px 12px 0 0 rgba(0, 0, 0, .35);
+	}
+}
+
+/* Verrouillé : vignette sombre + cadenas pixel */
+.card--cant { cursor: not-allowed; }
+.card--cant:hover { transform: none; }
+.card--cant .card__thumb { filter: grayscale(1) brightness(.45); }
+.card--cant .card__num { color: var(--muted); }
+.card__lock {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 4px;
+	height: 4px;
+	margin: -24px 0 0 -20px;
+	color: #d8d0ec;
+	/* Cadenas dessiné pixel par pixel (grille de 4px) */
+	box-shadow:
+		12px 0, 16px 0, 20px 0, 24px 0,
+		8px 4px, 28px 4px,
+		8px 8px, 28px 8px,
+		8px 12px, 28px 12px,
+		0 16px, 4px 16px, 8px 16px, 12px 16px, 16px 16px, 20px 16px, 24px 16px, 28px 16px, 32px 16px, 36px 16px,
+		0 20px, 4px 20px, 8px 20px, 12px 20px, 24px 20px, 28px 20px, 32px 20px, 36px 20px,
+		0 24px, 4px 24px, 8px 24px, 12px 24px, 24px 24px, 28px 24px, 32px 24px, 36px 24px,
+		0 28px, 4px 28px, 8px 28px, 12px 28px, 16px 28px, 20px 28px, 24px 28px, 28px 28px, 32px 28px, 36px 28px,
+		0 32px, 4px 32px, 8px 32px, 12px 32px, 16px 32px, 20px 32px, 24px 32px, 28px 32px, 32px 32px, 36px 32px,
+		0 36px, 4px 36px, 8px 36px, 12px 36px, 16px 36px, 20px 36px, 24px 36px, 28px 36px, 32px 36px, 36px 36px;
+	filter: drop-shadow(0 3px 0 var(--ink));
+}
+.card--cant .card__lock { display: block; }
+
+/* --- Commandes ------------------------------------------------------------ */
+.levels__controls-title {
+	margin-bottom: -24px;
+	font-family: "Upheavtt", monospace;
+	font-size: 18px;
+	color: var(--muted);
+	text-align: center;
+}
+
+@media (max-width: 800px) {
+	.hero { grid-template-columns: 1fr; text-align: center; padding: 20px; }
+	.hero__king { justify-self: center; }
+	.progress { align-items: center; }
+	.theme .header__logo--title { height: 44px; }
+	.theme .header-list { gap: 18px; }
+}
+
+/* --- Niveau final : aperçu caché par un gros point d'interrogation -------- */
+.card__thumb--mystery {
+	display: grid;
+	place-items: center;
+	background:
+		radial-gradient(circle at 50% 55%, rgba(255, 204, 77, .18), transparent 60%),
+		repeating-conic-gradient(#1d1829 0 25%, #241e33 0 50%) 0 0 / 8px 8px;
+}
+.card__mystery {
+	font-family: "Upheavtt", monospace;
+	font-size: 120px;
+	line-height: 1;
+	color: var(--gold);
+	text-shadow:
+		0 6px 0 var(--gold-dk),
+		6px 6px 0 var(--ink),
+		0 12px 0 var(--ink);
+	animation: mystery-bob 1.2s steps(2) infinite;
+}
+@keyframes mystery-bob { 50% { transform: translateY(-6px); } }
+.card--cant .card__thumb--mystery { filter: none; }
+.card--cant .card__mystery { color: var(--panel-hl); text-shadow: 0 6px 0 var(--panel-dk), 6px 6px 0 var(--ink), 0 12px 0 var(--ink); }
