@@ -97,7 +97,7 @@
           <div class="card__media">
             ${lvl === FINAL_LEVEL
               ? '<div class="card__thumb card__thumb--mystery"><span class="card__mystery" aria-hidden="true">?</span></div>'
-              : `<div class="card__thumb" style="background-image: url('./img/thumbs/lvl${lvl}.webp')"></div>
+              : `<div class="card__thumb" style="background-image: url('./img/thumbs/lvl${lvl === 1 && maxLevelCleared < 1 ? '1-tuto' : lvl}.webp')"></div>
             <span class="card__lock" aria-hidden="true"></span>`}
           </div>
           <div class="card__body">

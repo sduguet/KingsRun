@@ -102,7 +102,8 @@ let levels = {
           x: 0,
           y: 0,
         },
-        imageSrc: './img/lvl1-tuto.png',
+        // Tuto (touches affichées) tant que le joueur n'a jamais terminé le niveau 1
+        imageSrc: maxLevelCleared >= 1 ? './img/lvl1.png' : './img/lvl1-tuto.png',
         scale: 0.5,
       });
 
