@@ -2,12 +2,12 @@
     font-family: "Upheavtt";
     font-style: normal;
     font-weight: 400;
-    src: url("../fonts/upheaval/upheavtt.ttf") format("truetype"),
+    src: url("../fonts/upheaval/upheavtt.ttf") format("truetype");
 }
 
 @font-face {
     font-family: "Pixellari";
     font-style: normal;
     font-weight: 400;
-    src: url("../fonts/pixellari/Pixellari.ttf") format("truetype"),
+    src: url("../fonts/pixellari/Pixellari.ttf") format("truetype");
 }
