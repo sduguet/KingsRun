@@ -3,13 +3,17 @@
 import sql from './_lib/db.js';
 import { getSession } from './_lib/session.js';
 
-// 100% d'une run complète = 7 niveaux x 5 diamants (même calcul que writePB : nbLevelsCleared * 5)
+// Run complète = 8 niveaux (seules les runs à 8 niveaux sont affichées).
+// 100% = 7 niveaux x 5 diamants, le niveau final (8) n'ayant aucun diamant (même valeur que writePB).
+const RUN_LEVELS = 8;
 const RUN_FULL_DIAMONDS = 7 * 5;
 const LEVEL_FULL_DIAMONDS = 5;
+const FINAL_LEVEL = 8;
 
-function filters(alias, { tri100, triNoHit, triNoDeath }, full) {
+function filters(alias, { tri100, triNoHit, triNoDeath }, full, runOnly = false) {
   const col = (name) => sql(`${alias}.${name}`);
   return sql`
+    ${runOnly ? sql`and ${col('nb_levels_cleared')} = ${RUN_LEVELS}` : sql``}
     ${triNoHit ? sql`and ${col('nb_hits')} = 0` : sql``}
     ${triNoDeath ? sql`and ${col('nb_deaths')} = 0` : sql``}
     ${tri100 ? sql`and ${col('nb_diamonds')} = ${full}` : sql``}
@@ -17,7 +21,7 @@ function filters(alias, { tri100, triNoHit, triNoDeath }, full) {
 }
 
 async function callRecordLevel(userId, level, tri) {
-  const full = LEVEL_FULL_DIAMONDS;
+  const full = level === FINAL_LEVEL ? 0 : LEVEL_FULL_DIAMONDS;
 
   const records = await sql`
     select r1.*, u.username
@@ -77,12 +81,12 @@ async function callRecordRun(userId, tri) {
     from recordrun r1
     join users u on r1.author = u.id
     where true
-    ${filters('r1', tri, full)}
+    ${filters('r1', tri, full, true)}
     and r1.time = (
       select min(r2.time)
       from recordrun r2
       where r2.author = r1.author
-      ${filters('r2', tri, full)}
+      ${filters('r2', tri, full, true)}
     )
     order by r1.time asc
     limit 10
@@ -91,7 +95,7 @@ async function callRecordRun(userId, tri) {
   const [pb] = await sql`
     select * from recordrun t
     where t.author = ${userId}
-    ${filters('t', tri, full)}
+    ${filters('t', tri, full, true)}
     order by t.time asc
     limit 1
   `;
@@ -107,10 +111,10 @@ async function callRecordRun(userId, tri) {
         from recordrun r2
         where r2.author = r1.author
         and r2.time < ${pb.time}
-        ${filters('r2', tri, full)}
+        ${filters('r2', tri, full, true)}
       )
       and r1.time < ${pb.time}
-      ${filters('r1', tri, full)}
+      ${filters('r1', tri, full, true)}
     `;
     pbRank = Number(rank);
   }

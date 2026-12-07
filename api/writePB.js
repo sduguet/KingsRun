@@ -8,6 +8,10 @@ const int = (v) => {
   return Number.isFinite(n) ? n : 0;
 };
 
+// Run complète = les 8 niveaux, niveau final compris. 100% = 7 niveaux x 5 diamants (le niveau 8 n'en a pas).
+const RUN_LEVELS = 8;
+const RUN_FULL_DIAMONDS = 7 * 5;
+
 /**
  * Logique commune aux records "level" et "run" (dans le PHP le bloc était dupliqué).
  * `table` : 'recordlevel' | 'recordrun'
@@ -158,8 +162,8 @@ export default async function handler(req, res) {
     `,
   });
 
-  // PB run complète
-  if (data.run) {
+  // PB run complète : uniquement les runs sur les 8 niveaux (du niveau 1 au coffre « MERCI » du niveau 8)
+  if (data.run && int(data.nbLevelsCleared) === RUN_LEVELS) {
     const nbLevelsCleared = int(data.nbLevelsCleared);
     const runEntry = {
       time: int(data.totalTime),          // "MMSSCC" envoyé en chaîne par script.js
@@ -176,7 +180,7 @@ export default async function handler(req, res) {
 
     await processRecords({
       table: 'recordrun',
-      full: nbLevelsCleared * 5,
+      full: RUN_FULL_DIAMONDS,
       entry: runEntry,
       allPb: allPbRun,
       insert: () => sql`

@@ -10,6 +10,13 @@
   document.querySelector('.select__result').textContent =
     level === 'run' ? 'Run complète' : `Level ${radio.value}`;
 
+  // Niveau final (8) : aucun diamant, donc pas de catégorie 100% ; on masque le switch ANY%/100%
+  const FINAL_LEVEL = '8';
+  if (level === FINAL_LEVEL) {
+    params.delete('toggle');
+    document.querySelector('.switch').style.display = 'none';
+  }
+
   if (params.get('toggle')) document.querySelector('#toggle').checked = true;
   if (params.get('nohit')) document.querySelector('#nohit').checked = true;
   if (params.get('nodeath')) document.querySelector('#nodeath').checked = true;
@@ -68,7 +75,12 @@
 
   const list = document.querySelector('.ladder-list');
 
-  window.kingsRunMe.then(async () => {
+  window.kingsRunMe.then(async ({ maxLevelCleared }) => {
+    // L'onglet "Level 8" n'apparaît qu'une fois le niveau final atteint (pas de spoil)
+    if (maxLevelCleared >= 7 || level === FINAL_LEVEL) {
+      document.querySelector('.select-list__ele--final').style.display = '';
+    }
+
     const res = await fetch(`/api/ladder?${params.toString()}`, { credentials: 'same-origin' });
     if (!res.ok) return;
     const ladder = await res.json();

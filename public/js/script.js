@@ -824,7 +824,8 @@ const sendLevelFinished = async() => {
       nbDeaths: player.nbDeaths,
       nbHits: player.nbHits,
       time: time,
-      run: run === Object.keys(levels).length - 1 ? true : false,
+      // La run complète compte les 8 niveaux : elle est envoyée à la fin du niveau 8 (coffre « MERCI »)
+      run: run === Object.keys(levels).length ? true : false,
       totalTime: `${cumuleMin}${cumuleSec}${cumuleMs}`,
       totalTime: `${(cumuleMin - (cumuleMin % 10)) / 10}${cumuleMin % 10}${(cumuleSec - (cumuleSec % 10)) / 10}${cumuleSec % 10}${(cumuleMs - (cumuleMs % 10)) / 10}${cumuleMs % 10}`,
       nbLevelsCleared: run,
@@ -844,6 +845,36 @@ const sendLevelFinished = async() => {
   } else {
     console.log('error : ');
   }
+}
+
+// Ajoute le temps du niveau qui vient d'être terminé au chrono cumulé de la run
+function addLevelTimeToCumule() {
+  cumuleMs += ms;
+  if (cumuleMs > 99) {
+    cumuleMs -= 100;
+    cumuleSec += 1;
+  }
+
+  cumuleSec += sec;
+  if (cumuleSec >= 60) {
+    cumuleSec -= 60;
+    cumuleMin += 1;
+  }
+
+  cumuleMin += min;
+}
+
+// Fin du niveau final (8) : ouverture du coffre « MERCI ».
+// Pas de fenêtre de fin de niveau ici : on met à jour les totaux de la run comme finishMenu(),
+// puis on envoie le temps du niveau 8 et, si la run a été jouée d'une traite depuis le niveau 1,
+// la run complète sur 8 niveaux.
+function finishFinalLevel() {
+  player.totalScore += player.score;
+  player.totalNbHits += player.nbHits;
+  player.totalNbDeaths += player.nbDeaths;
+  addLevelTimeToCumule();
+
+  sendLevelFinished();
 }
 
 function finishMenu() {
@@ -930,19 +961,7 @@ function finishMenu() {
 
 
   // Chrono Cumulé
-  cumuleMs += ms;
-  if (cumuleMs > 99) {
-    cumuleMs -= 100;
-    cumuleSec += 1;
-  }
-
-  cumuleSec += sec;
-  if (cumuleSec > 60) {
-    cumuleSec -= 60;
-    cumuleMin += 1;
-  }
-
-  cumuleMin += min;
+  addLevelTimeToCumule();
   
   resultCumuleMsUnit.src = `./img/score/numbers/${cumuleMs % 10}.png`;
   resultCumuleMsDozen.src = `./img/score/numbers/${(cumuleMs - (cumuleMs % 10)) / 10}.png`;

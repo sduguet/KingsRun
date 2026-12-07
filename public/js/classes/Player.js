@@ -1131,6 +1131,13 @@ class Player extends Sprite {
         if (-chest.position.x + 220 < -760) spawn.camera.x = -760;
         else spawn.camera.x = -chest.position.x + 220;
       }    
+
+      // Coffre « MERCI » du niveau final : le niveau 8 est considéré comme terminé
+      // (writePB passe max_level_cleared à 8 => marteau électrique sur la sélection des niveaux)
+      if (level === 8 && chest.message === 'm822148465' && !chest.levelSent) {
+        chest.levelSent = true;
+        finishFinalLevel();
+      }
     }, 1100);
   }
 

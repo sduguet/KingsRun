@@ -72,11 +72,21 @@
     // Équivalent de la boucle PHP de levelSelection.php + js/levelSelection.js
     window.kingsRunMe.then(({ levels, maxLevelCleared }) => {
       const list = document.querySelector('.card-list');
-      // Le niveau final (8) est un épilogue : il ne compte pas dans la progression
+      // Le niveau final (8) a une carte à part (« ? » puis marteau électrique)
       const FINAL_LEVEL = 8;
-      const counted = levels.filter((lvl) => lvl !== FINAL_LEVEL);
+      // Objet représentatif affiché sur la carte à la place de la capture du niveau
+      // (les niveaux absents de cette liste gardent leur capture dans img/thumbs/)
+      const LEVEL_OBJECTS = { 1: 'king-run', 2: 'candle', 3: 'pig', 4: 'key', 5: 'box', 6: 'box-stack', 7: 'pig-king' };
 
-      levels.forEach((lvl) => {
+      // Seuls les niveaux terminés et le prochain niveau à jouer sont affichés :
+      // les niveaux terminés montrent leur animation, le prochain niveau un « ? ».
+      const MYSTERY_THUMB = '<div class="card__thumb card__thumb--mystery"><span class="card__mystery" aria-hidden="true">?</span></div>';
+      const visibleLevels = levels.filter((lvl) => lvl <= maxLevelCleared + 1);
+      // La progression ne compte que les niveaux visibles, pour ne pas dévoiler le nombre total
+      // de niveaux : 0/1 au départ, 1/2 après le niveau 1… jusqu'à 8/8 après le coffre « MERCI ».
+      const counted = visibleLevels;
+
+      visibleLevels.forEach((lvl) => {
         const cleared = maxLevelCleared >= lvl;
         const locked = !cleared && maxLevelCleared + 1 < lvl;
         const next = !cleared && !locked;
@@ -95,9 +105,13 @@
         li.innerHTML = `
           <img class="card__crown" src="./img/levelselect-crown.png" alt="">
           <div class="card__media">
-            ${lvl === FINAL_LEVEL
-              ? '<div class="card__thumb card__thumb--mystery"><span class="card__mystery" aria-hidden="true">?</span></div>'
-              : `<div class="card__thumb" style="background-image: url('./img/thumbs/lvl${lvl === 1 && maxLevelCleared < 1 ? '1-tuto' : lvl}.webp')"></div>
+            ${!cleared
+              ? MYSTERY_THUMB
+              : lvl === FINAL_LEVEL
+              ? '<div class="card__thumb card__thumb--mystery card__thumb--hammer"><span class="sprite card__hammer" aria-hidden="true"></span></div>'
+              : `${LEVEL_OBJECTS[lvl]
+                ? `<div class="card__thumb card__thumb--object"><span class="sprite card__object card__object--${LEVEL_OBJECTS[lvl]}" aria-hidden="true"></span></div>`
+                : `<div class="card__thumb" style="background-image: url('./img/thumbs/lvl${lvl === 1 && maxLevelCleared < 1 ? '1-tuto' : lvl}.webp')"></div>`}
             <span class="card__lock" aria-hidden="true"></span>`}
           </div>
           <div class="card__body">
