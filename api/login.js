@@ -23,7 +23,7 @@ export default async function handler(req, res) {
   if (rows.length === 0) return back('Pseudo inconnu');
 
   // PHP password_hash() produit des hash "$2y$" : bcryptjs les accepte, les anciens comptes restent valides.
-  if (!bcrypt.compareSync(password, rows[0].password)) return back('Mausvais mot de passe');
+  if (!bcrypt.compareSync(password, rows[0].password)) return back('Mauvais mot de passe');
 
   setSession(res, rows[0]);
   res.statusCode = 303;
