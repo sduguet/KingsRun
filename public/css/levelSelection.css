@@ -70,7 +70,7 @@
 .card-list {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-	gap: 36px 32px;
+	gap: 42px 32px;
 }
 
 .card {
@@ -130,7 +130,7 @@
 
 /* Étiquette d'état */
 .card__badge {
-	padding: 8px 10px 6px;
+	padding: 6px 10px 8px;
 	font-family: "Upheavtt", monospace;
 	font-size: 15px;
 	text-transform: uppercase;
@@ -217,7 +217,7 @@
 
 /* --- Commandes ------------------------------------------------------------ */
 .levels__controls-title {
-	margin-bottom: -24px;
+	margin-bottom: -32px;
 	font-family: "Upheavtt", monospace;
 	font-size: 18px;
 	color: var(--muted);

@@ -265,6 +265,7 @@
 	height: 20px;
 	transform-origin: 50% 0;
 	font-size: 22px;
+	line-height: normal;
 }
 .slot__label:nth-child(2) {
 	transform-origin: 50% 100%;

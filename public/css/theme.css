@@ -241,7 +241,7 @@ body.theme img { image-rendering: pixelated; }
 .theme .header__pseudo {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	gap: 8px;
 	font-family: "Upheavtt", monospace;
 	font-size: 18px;
 	color: var(--text);
@@ -252,12 +252,14 @@ body.theme img { image-rendering: pixelated; }
 	height: 24px;
 	background: url("../img/logo.png") center / contain no-repeat;
 	image-rendering: pixelated;
+	position: relative;
+	top: 3px;
 }
 .header__logout {
 	font-size: 14px;
 	color: var(--muted);
 	text-decoration: none;
-	padding: 6px 10px;
+	padding: 6px 10px 3px;
 	box-shadow: 0 0 0 2px var(--panel-dk);
 }
 .header__logout:hover { color: var(--text); box-shadow: 0 0 0 2px var(--red); }
