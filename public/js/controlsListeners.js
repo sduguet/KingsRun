@@ -49,6 +49,7 @@ window.addEventListener('keyup', (e) => {
       break;
 
     case 'q':
+    case 'a':
       keys.left.pressed = false;
       break;
 
