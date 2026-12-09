@@ -20,6 +20,7 @@ window.addEventListener('keydown', (e) => {
       break;
  
     case 'q':
+    case 'a':
       keys.left.pressed = true;
       chronoActive = true;
       break;
